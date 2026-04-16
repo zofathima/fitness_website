@@ -1,0 +1,294 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: white;
+  color: black;
+}
+
+/* NAV */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 20px;
+  background: white;
+  /* border-bottom: 1px solid rgba(0, 0, 0, 0.08); */
+}
+
+.logo {
+  display: flex;
+  align-items: flex-start;
+}
+/*make the image absolute*/
+.logo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+}
+
+/* Update your existing .links to handle the new wrappers */
+.links {
+  display: flex;
+  gap: 30px; /* Reduced slightly to account for circle width */
+  align-self: center;
+}
+
+/* Add this new class for the container */
+.nav-link-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 15px; /* Space for the circle to "breathe" around the text */
+}
+
+/* Update your existing link style */
+.links a {
+  text-decoration: none;
+  color: black;
+  font-size: 20px;
+  position: relative;
+  z-index: 2; /* Ensures text is always clickable and above the doodle */
+}
+
+/* --- THE DOODLE MAGIC --- */
+
+.doodle-svg {
+  position: absolute;
+  width: 130%; /* Makes the circle wider than the word */
+  height: 160%; /* Makes the circle taller than the word */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg); /* Hand-drawn tilt */
+  pointer-events: none; /* Crucial: clicks go through to the link */
+  overflow: visible;
+}
+
+.doodle-svg path {
+  fill: none;
+  stroke: #0097b2; /* Your exact electric blue */
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  /* The drawing animation logic */
+  stroke-dasharray: 350;
+  stroke-dashoffset: 350; /* Start hidden */
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+}
+
+/* When the wrapper is hovered, draw the path */
+.nav-link-wrapper:hover .doodle-svg path {
+  stroke-dashoffset: 0;
+}
+
+/* HERO - Grid layout for text and carousel */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 2fr; /* Text takes 2/3, carousel 1/3 */
+  align-items: start;
+  padding: 40px 40px 40px;
+  text-align: left;
+  min-height: calc(100vh - 88px); /* Account for navbar height */
+}
+
+.hero-text {
+  grid-column: 1;
+  max-width: 500px;
+  align-self: end; /* place near bottom */
+  margin-bottom: 80px; /* keep some space from the bottom */
+}
+
+.hero-text h1 {
+  font-size: 60px;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: -2px;
+}
+
+.hero-text p {
+  font-size: 20px;
+  opacity: 0.7;
+  max-width: 500px;
+}
+
+.carousel-container {
+  grid-column: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: start; /* move carousel up slightly */
+  margin-top: 0px;
+}
+
+.carousel {
+  position: relative;
+  width: 380px;
+  height: 500px; /* Increased vertical height */
+}
+
+.carousel img {
+  position: absolute;
+  width: 380px;
+  height: 500px; /* Match container height */
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+  will-change: transform;
+  cursor: pointer;
+}
+
+/* Larger offsets for peeking sides */
+.carousel img:nth-child(1) {
+  transform: rotate(-10deg) translateX(-110px);
+  z-index: 1;
+}
+.carousel img:nth-child(2) {
+  transform: rotate(-5deg) translateX(-55px);
+  z-index: 2;
+}
+.carousel img:nth-child(3) {
+  transform: rotate(0deg);
+  z-index: 3;
+} /* Center default */
+.carousel img:nth-child(4) {
+  transform: rotate(5deg) translateX(55px);
+  z-index: 2;
+}
+.carousel img:nth-child(5) {
+  transform: rotate(10deg) translateX(110px);
+  z-index: 1;
+}
+
+/* Hover effect: bring to center and scale */
+.carousel img:hover {
+  transform: rotate(0deg) translateX(0) scale(1.1);
+  z-index: 10;
+}
+
+/* DASHBOARD - Styles for the cards */
+.dashboard {
+  display: flex;
+  justify-content: space-around;
+  padding: 40px;
+  gap: 20px;
+}
+
+.card {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex: 1;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 24px;
+  margin: 5px 0;
+}
+
+/* INPUT SECTION - Styles for inputs and button */
+.input-section {
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input {
+  padding: 12px;
+  border: none;
+  border-bottom: 1px solid black;
+  outline: none;
+  flex: 1;
+}
+
+button {
+  padding: 10px 15px;
+  border: 1px solid black;
+  background: white;
+  cursor: pointer;
+}
+
+/* NUTRITION SPECIFIC STYLES */
+.nutrition-header {
+  padding: 60px 40px 20px;
+}
+
+.nutrition-header h1 {
+  font-size: 50px;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+.meal-card {
+  border: 1.5px solid black; /* Hand-drawn border look */
+  padding: 25px;
+  border-radius: 2px; /* Sharp but minimal */
+  background: white;
+  transition: transform 0.3s ease;
+}
+
+/* Give them a slight alternate tilt for the doodle theme */
+.meal-card:nth-child(odd) {
+  transform: rotate(-0.5deg);
+}
+.meal-card:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.meal-card:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 8px 8px 0px rgba(0, 242, 255, 0.2); /* Neon cyan shadow */
+}
+
+.meal-card h3 {
+  margin-top: 0;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 2px;
+  opacity: 0.5;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#mealList .meal-card {
+  border-bottom: 1px solid black;
+  padding: 15px 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#mealList .meal-card:hover {
+  background: rgba(0, 242, 255, 0.05); /* Very light blue tint on hover */
+}
